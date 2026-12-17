@@ -10,6 +10,7 @@ on:
         default: 'macos-15'
         options:
           - windows-latest
+          - windows-winrust
           - windows-2025
           - windows-2022
           - tiny11
@@ -23,6 +24,7 @@ on:
           - macos-26
           - macos-15-intel
           - macos-latest
+          - game-cxw-26.3
           - minecraft-1.21.11
           - minecraft-1.21.10
           - minecraft-1.21.9
@@ -53,7 +55,7 @@ on:
 
 jobs:
   deploy-workspace:
-    runs-on: ${{ ((github.event.inputs.osChoice || 'macos-15') == 'tiny11' && 'ubuntu-22.04') || (((github.event.inputs.osChoice || 'macos-15') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'macos-15') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'macos-15') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'macos-15', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'macos-15', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'macos-15') }}
+    runs-on: ${{ ((github.event.inputs.osChoice || 'macos-15') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'macos-15') == 'windows-winrust' && 'windows-latest') || (((github.event.inputs.osChoice || 'macos-15') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'macos-15') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'macos-15') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'macos-15', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'macos-15', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'macos-15') }}
     timeout-minutes: 360
 
     steps:
